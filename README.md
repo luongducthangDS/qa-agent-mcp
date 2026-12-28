@@ -104,3 +104,6 @@ Số đo `demo-shop` ở trên không áp dụng cho hai repo này.
 
 ## Cấu trúc
 `qa_mcp/server.py` (MCP server) · `qa_agents/` (5 agent, `impact.py`, `logparse.py`, `client.py`, `cli.py`) · `prompts/` · `demo-shop/` (FastAPI + 58 test) · `seed/` · `eval/` · `docs/`.
+
+## Giấy phép
+[MIT](LICENSE).
