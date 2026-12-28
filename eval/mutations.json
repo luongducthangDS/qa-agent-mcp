@@ -1,0 +1,18 @@
+[
+  {"id": "M01", "file": "shop/discount.py", "find": "if not code or not code.strip():", "replace": "if not code:", "desc": "mã chỉ có khoảng trắng không bị chặn"},
+  {"id": "M02", "file": "shop/discount.py", "find": "if subtotal < rule[\"min_order\"]:", "replace": "if subtotal <= rule[\"min_order\"]:", "desc": "biên giá trị đơn tối thiểu"},
+  {"id": "M03", "file": "shop/discount.py", "find": "return min(subtotal * rule[\"percent\"] // 100, rule[\"max_off\"])", "replace": "return subtotal * rule[\"percent\"] // 100", "desc": "mất trần giảm giá"},
+  {"id": "M04", "file": "shop/cart.py", "find": "if not 1 <= qty <= MAX_QTY:", "replace": "if not 1 <= qty:", "desc": "bỏ kiểm tra số lượng tối đa"},
+  {"id": "M05", "file": "shop/cart.py", "find": "new_qty = self.items.get(pid, 0) + qty", "replace": "new_qty = qty", "desc": "không cộng dồn số lượng"},
+  {"id": "M06", "file": "shop/shipping.py", "find": "return 0 if amount >= FREE_FROM else FLAT_FEE", "replace": "return 0 if amount > FREE_FROM else FLAT_FEE", "desc": "biên miễn phí ship"},
+  {"id": "M07", "file": "shop/payment.py", "find": "if amount <= 0 or amount > MAX_AMOUNT:", "replace": "if amount < 0 or amount > MAX_AMOUNT:", "desc": "cho phép thanh toán 0 đồng"},
+  {"id": "M08", "file": "shop/payment.py", "find": "        if i % 2:", "replace": "        if i % 2 == 0:", "desc": "sai thuật toán Luhn"},
+  {"id": "M09", "file": "shop/checkout.py", "find": "discount = apply_discount(subtotal, code, today) if code is not None else 0", "replace": "discount = apply_discount(subtotal, code.upper(), today)", "desc": "crash khi không có mã (None)"},
+  {"id": "M10", "file": "shop/checkout.py", "find": "shipping = shipping_fee(subtotal - discount)", "replace": "shipping = shipping_fee(subtotal)", "desc": "tính ship trên tiền trước giảm giá"},
+  {"id": "M11", "file": "shop/auth.py", "find": "if self.fails[email] >= MAX_FAILS:", "replace": "if self.fails[email] > MAX_FAILS:", "desc": "khoá sau 6 lần thay vì 5"},
+  {"id": "M12", "file": "shop/auth.py", "find": "email = email.strip().lower()", "replace": "email = email.strip()", "desc": "email phân biệt hoa thường"},
+  {"id": "M13", "file": "shop/catalog.py", "find": "product[\"stock\"] -= qty", "replace": "product[\"stock\"] -= 1", "desc": "trừ kho sai số lượng"},
+  {"id": "M14", "file": "shop/api.py", "find": "    except PaymentError as e:\n        raise HTTPException(402, str(e))\n", "replace": "", "desc": "lỗi thanh toán thành 500"},
+  {"id": "M15", "file": "shop/cart.py", "find": "get_product(pid)[\"price\"] * qty", "replace": "get_product(pid)[\"price\"]", "desc": "tạm tính bỏ số lượng"},
+  {"id": "M16", "file": "shop/shipping.py", "find": "\"\"\"Shipping fee: free from FREE_FROM, flat fee otherwise.\"\"\"", "replace": "\"\"\"Shipping fee rules.\"\"\"", "desc": "chỉ đổi docstring (không có bug)"}
+]

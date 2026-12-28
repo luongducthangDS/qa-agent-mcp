@@ -1,0 +1,45 @@
+{
+  "_note": "Hư cấu. Mỗi story có 'planted': các đoạn nguyên văn chứa lỗ hổng cấy sẵn (gold cho eval requirement). S6 là story đối chứng, không cấy lỗi.",
+  "system_rules": {
+    "summary": "Luật hệ thống demo-shop (tham chiếu cho Requirement Agent)",
+    "description": "1. Mỗi đơn hàng chỉ được áp dụng tối đa 1 mã giảm giá.\n2. Phí vận chuyển 30.000đ; miễn phí cho đơn có tổng tiền sau giảm giá từ 500.000đ trở lên.\n3. Tài khoản bị khoá 15 phút sau 5 lần nhập sai mật khẩu liên tiếp.\n4. Số lượng mỗi sản phẩm trong giỏ hàng từ 1 đến 99.\n5. Mỗi giao dịch thanh toán thẻ tối đa 50.000.000đ.\n6. Chỉ tài khoản Admin được tạo hoặc sửa mã giảm giá."
+  },
+  "stories": [
+    {
+      "id": "S1",
+      "summary": "Áp dụng nhiều mã giảm giá cho một đơn hàng",
+      "description": "Là khách hàng, tôi muốn dùng nhiều mã giảm giá cùng lúc để tiết kiệm hơn.\n\nAcceptance Criteria:\n- Khách hàng có thể áp dụng tối đa 3 mã giảm giá cho một đơn hàng.\n- Hệ thống phải tính tổng giảm giá nhanh chóng sau mỗi lần nhập mã.\n- Khi mã không hợp lệ, hiển thị thông báo phù hợp.\n- Tổng giảm giá không vượt quá giá trị đơn hàng.",
+      "planted": ["tối đa 3 mã giảm giá cho một đơn hàng", "nhanh chóng", "thông báo phù hợp"]
+    },
+    {
+      "id": "S2",
+      "summary": "Đổi mật khẩu tài khoản",
+      "description": "Là người dùng đã đăng nhập, tôi muốn đổi mật khẩu để bảo vệ tài khoản.\n\nAcceptance Criteria:\n- Người dùng nhập mật khẩu cũ, mật khẩu mới và xác nhận mật khẩu mới rồi bấm Lưu.\n- Mật khẩu mới phải đủ mạnh.\n- Email xác nhận được gửi trong thời gian hợp lý.\n- Sau khi đổi thành công, các phiên đăng nhập trên thiết bị khác bị đăng xuất.",
+      "planted": ["đủ mạnh", "trong thời gian hợp lý"]
+    },
+    {
+      "id": "S3",
+      "summary": "Giới hạn số lượng khi thêm sản phẩm vào giỏ",
+      "description": "Là khách hàng, tôi muốn chọn số lượng khi thêm sản phẩm vào giỏ.\n\nAcceptance Criteria:\n- Người dùng có thể thêm từ 1 đến 100 sản phẩm mỗi loại vào giỏ.\n- Nếu số lượng vượt tồn kho, hiển thị lỗi \"Sản phẩm không đủ hàng\".\n- Nếu sản phẩm hết hàng, nút Thêm vào giỏ bị ẩn hoặc vô hiệu hoá.\n- Thêm cùng một sản phẩm nhiều lần thì cộng dồn số lượng.",
+      "planted": ["từ 1 đến 100 sản phẩm mỗi loại", "bị ẩn hoặc vô hiệu hoá"]
+    },
+    {
+      "id": "S4",
+      "summary": "Yêu cầu hoàn tiền đơn hàng",
+      "description": "Là khách hàng, tôi muốn yêu cầu hoàn tiền khi sản phẩm bị lỗi.\n\nAcceptance Criteria:\n- Khách hàng có thể yêu cầu hoàn tiền trong vòng một khoảng thời gian sau khi nhận hàng.\n- Nhân viên CSKH xem và duyệt yêu cầu.\n- Sau khi duyệt, tiền được hoàn về tài khoản của khách.\n- Khách hàng nhận thông báo khi yêu cầu được duyệt hoặc từ chối.",
+      "planted": ["một khoảng thời gian", "tài khoản của khách"]
+    },
+    {
+      "id": "S5",
+      "summary": "Lưu giỏ hàng khi đăng xuất",
+      "description": "Là khách hàng, tôi muốn giỏ hàng không bị mất khi đăng xuất.\n\nAcceptance Criteria:\n- Giỏ hàng được lưu khi người dùng đăng xuất và khôi phục khi đăng nhập lại.\n- Giỏ hàng được giữ trong thời gian dài.\n- Giỏ hàng hiển thị giá hiện tại của sản phẩm.",
+      "planted": ["khôi phục khi đăng nhập lại", "thời gian dài"]
+    },
+    {
+      "id": "S6",
+      "summary": "Miễn phí vận chuyển theo giá trị đơn",
+      "description": "Là khách hàng, tôi muốn biết khi nào được miễn phí vận chuyển.\n\nAcceptance Criteria:\n- Đơn hàng có tổng tiền sau giảm giá từ 500.000đ trở lên được miễn phí vận chuyển.\n- Đơn hàng có tổng tiền sau giảm giá dưới 500.000đ chịu phí vận chuyển 30.000đ.\n- Phí vận chuyển hiển thị ở bước thanh toán trước khi khách bấm Đặt hàng.",
+      "planted": []
+    }
+  ]
+}

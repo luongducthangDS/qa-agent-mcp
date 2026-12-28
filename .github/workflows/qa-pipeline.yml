@@ -1,0 +1,58 @@
+# PR into demo-shop -> Regression agent picks tests (diff via MCP get_pr_diff) -> run only those ->
+# results to a Qase run -> on failure, Defect agent posts a bug draft on the PR (no Jira write from CI).
+name: qa-pipeline
+on:
+  pull_request:
+    paths: ["demo-shop/**"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPO: ${{ github.repository }}
+      JIRA_URL: ${{ secrets.JIRA_URL }}
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+      JIRA_PROJECT: SHOP
+      QASE_TOKEN: ${{ secrets.QASE_TOKEN }}
+      QASE_PROJECT: SHOP
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+      - name: Regression scope
+        shell: bash
+        run: python -m qa_agents.cli regression --pr "$PR" --out selected.txt | tee scope.md
+      - name: Run selected tests
+        id: tests
+        continue-on-error: true
+        shell: bash
+        run: |
+          if [[ ! -f selected.txt ]]; then echo "::error::Missing regression scope"; exit 1; fi
+          nodes=()
+          while IFS= read -r node || [[ -n "$node" ]]; do
+            node=${node%$'\r'}
+            if [[ -n "$node" ]]; then nodes+=("$node"); fi
+          done < selected.txt
+          if (( ${#nodes[@]} == 0 )); then echo "No test reaches the change." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          python -m pytest -q --tb=short -rf -p no:cacheprovider --junitxml=junit.xml -- "${nodes[@]}" | tee pytest.log
+          exit ${PIPESTATUS[0]}
+      - name: Report to Qase
+        if: always() && env.QASE_TOKEN != '' && hashFiles('junit.xml') != ''
+        run: python -m qa_agents.cli report --junit junit.xml --title "PR #$PR @ ${GITHUB_SHA::7}" --apply
+      - name: Triage failures (draft on the PR)
+        if: steps.tests.outcome == 'failure' && hashFiles('pytest.log') != ''
+        run: python -m qa_agents.cli defect --log pytest.log --env "PR #$PR @ ${GITHUB_SHA::7}" --pr "$PR" --apply
+      - name: Summary
+        if: always()
+        run: cat scope.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail when selected tests failed
+        if: steps.tests.outcome == 'failure'
+        run: exit 1

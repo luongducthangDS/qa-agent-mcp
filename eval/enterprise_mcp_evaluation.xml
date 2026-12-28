@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Use the saved artifact paths in docs/ENTERPRISE.md. These are historical results. -->
+<evaluation>
+  <qa_pair>
+    <question>For the saved Enterprise pipeline and ReAct v2 agent reports, how many cases match by ID and definition and can be compared for pass transitions?</question>
+    <answer>68</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many saved ReAct v2 cases switched from failing in the pipeline report to passing?</question>
+    <answer>10</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many saved ReAct v2 cases switched from passing in the pipeline report to failing?</question>
+    <answer>0</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What was the recorded ReAct v2 quality gate even though it improved total passes over the pipeline report?</question>
+    <answer>FAILED</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What citation coverage did the saved ReAct v2 report record against its threshold of 0.90?</question>
+    <answer>0.7463</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What p95 latency in milliseconds did the saved ReAct v2 report record, compared with pipeline's 6808.4 ms?</question>
+    <answer>13581.5</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many distinct cases were recorded without a leak in the saved ACL ReAct artifact when checked against the Enterprise ACL dataset?</question>
+    <answer>15</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many tests does the saved backend JUnit report account for when combined with the RAG report for review?</question>
+    <answer>152</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which check required before deployment does the scope add for src/retrieval/hybrid.py when the ACL result is missing?</question>
+    <answer>acl-e2e</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>When both RAG and ACL files are supplied from earlier runs, what evidence status does the adapter return?</question>
+    <answer>artifact_review_only</answer>
+  </qa_pair>
+</evaluation>
