@@ -2,7 +2,7 @@
 
 ## Nghiệm thu theo PRD từ 02/12/2026
 
-- [ ] **Q-B3** So hai ca triage gộp nhầm trong benchmark offline với chữ ký và log gốc. Kiểm thử lại tỉ lệ gộp nhầm và khả năng nhận diện lần phát lại.
+- [x] **Q-B3** So hai ca triage gộp nhầm trong benchmark offline với chữ ký và log gốc. Kiểm thử lại tỉ lệ gộp nhầm và khả năng nhận diện lần phát lại. Xong 02/01/2027: chữ ký của `raise` chủ động gồm đường gọi. Ticket Jira tạo trước ngày này cho loại lỗi đó sẽ không được nhận ra là trùng ở lần đầu gặp lại.
 - [ ] **Q-B1/Q-R1** Chạy workflow trên PR thật, xác nhận job summary, JUnit và kết quả tracker, rồi đối chiếu một thay đổi được biết trước của repo đích. Tiêu chí trong [PRD](PRD.md).
 
 ## Enterprise Document Intelligence (2026-11-18)

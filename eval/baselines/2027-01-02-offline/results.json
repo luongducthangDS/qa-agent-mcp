@@ -1,0 +1,913 @@
+{
+ "date": "2027-01-02",
+ "regression": {
+  "summary": {
+   "agent": {
+    "safety_recall": 1.0,
+    "mutants_fully_caught": 13,
+    "mutants_with_failures": 13,
+    "mean_selected": 12.125,
+    "mean_reduction": 0.7575000000000001
+   },
+   "module": {
+    "safety_recall": 0.6206896551724138,
+    "mutants_fully_caught": 8,
+    "mutants_with_failures": 13,
+    "mean_selected": 6.5,
+    "mean_reduction": 0.87
+   },
+   "total_tests": 50
+  },
+  "per_mutation": [
+   {
+    "id": "M01",
+    "desc": "mã chỉ có khoảng trắng không bị chặn",
+    "failing": 1,
+    "ms": 5.2,
+    "agent": {
+     "selected": 18,
+     "caught": 1,
+     "missed": []
+    },
+    "module": {
+     "selected": 8,
+     "caught": 1,
+     "missed": []
+    }
+   },
+   {
+    "id": "M02",
+    "desc": "biên giá trị đơn tối thiểu",
+    "failing": 1,
+    "ms": 5.0,
+    "agent": {
+     "selected": 15,
+     "caught": 1,
+     "missed": []
+    },
+    "module": {
+     "selected": 8,
+     "caught": 1,
+     "missed": []
+    }
+   },
+   {
+    "id": "M03",
+    "desc": "mất trần giảm giá",
+    "failing": 3,
+    "ms": 4.9,
+    "agent": {
+     "selected": 15,
+     "caught": 3,
+     "missed": []
+    },
+    "module": {
+     "selected": 8,
+     "caught": 1,
+     "missed": [
+      "tests/test_api.py::test_api_checkout_ok",
+      "tests/test_checkout.py::test_checkout_with_discount_and_free_shipping"
+     ]
+    }
+   },
+   {
+    "id": "M04",
+    "desc": "bỏ kiểm tra số lượng tối đa",
+    "failing": 0,
+    "ms": 4.8,
+    "agent": {
+     "selected": 18,
+     "caught": 0,
+     "missed": []
+    },
+    "module": {
+     "selected": 8,
+     "caught": 0,
+     "missed": []
+    }
+   },
+   {
+    "id": "M05",
+    "desc": "không cộng dồn số lượng",
+    "failing": 1,
+    "ms": 5.5,
+    "agent": {
+     "selected": 18,
+     "caught": 1,
+     "missed": []
+    },
+    "module": {
+     "selected": 8,
+     "caught": 1,
+     "missed": []
+    }
+   },
+   {
+    "id": "M06",
+    "desc": "biên miễn phí ship",
+    "failing": 1,
+    "ms": 5.0,
+    "agent": {
+     "selected": 13,
+     "caught": 1,
+     "missed": []
+    },
+    "module": {
+     "selected": 3,
+     "caught": 1,
+     "missed": []
+    }
+   },
+   {
+    "id": "M07",
+    "desc": "cho phép thanh toán 0 đồng",
+    "failing": 1,
+    "ms": 5.0,
+    "agent": {
+     "selected": 14,
+     "caught": 1,
+     "missed": []
+    },
+    "module": {
+     "selected": 6,
+     "caught": 1,
+     "missed": []
+    }
+   },
+   {
+    "id": "M08",
+    "desc": "sai thuật toán Luhn",
+    "failing": 9,
+    "ms": 5.1,
+    "agent": {
+     "selected": 16,
+     "caught": 9,
+     "missed": []
+    },
+    "module": {
+     "selected": 6,
+     "caught": 4,
+     "missed": [
+      "tests/test_api.py::test_api_checkout_ok",
+      "tests/test_checkout.py::test_checkout_reserves_stock_and_empties_cart",
+      "tests/test_checkout.py::test_checkout_shipping_on_discounted_amount",
+      "tests/test_checkout.py::test_checkout_small_order_pays_shipping",
+      "tests/test_checkout.py::test_checkout_with_discount_and_free_shipping"
+     ]
+    }
+   },
+   {
+    "id": "M09",
+    "desc": "crash khi không có mã (None)",
+    "failing": 4,
+    "ms": 4.8,
+    "agent": {
+     "selected": 10,
+     "caught": 4,
+     "missed": []
+    },
+    "module": {
+     "selected": 7,
+     "caught": 3,
+     "missed": [
+      "tests/test_api.py::test_api_checkout_declined_402"
+     ]
+    }
+   },
+   {
+    "id": "M10",
+    "desc": "tính ship trên tiền trước giảm giá",
+    "failing": 0,
+    "ms": 4.9,
+    "agent": {
+     "selected": 10,
+     "caught": 0,
+     "missed": []
+    },
+    "module": {
+     "selected": 7,
+     "caught": 0,
+     "missed": []
+    }
+   },
+   {
+    "id": "M11",
+    "desc": "khoá sau 6 lần thay vì 5",
+    "failing": 1,
+    "ms": 5.1,
+    "agent": {
+     "selected": 8,
+     "caught": 1,
+     "missed": []
+    },
+    "module": {
+     "selected": 6,
+     "caught": 1,
+     "missed": []
+    }
+   },
+   {
+    "id": "M12",
+    "desc": "email phân biệt hoa thường",
+    "failing": 1,
+    "ms": 5.0,
+    "agent": {
+     "selected": 8,
+     "caught": 1,
+     "missed": []
+    },
+    "module": {
+     "selected": 6,
+     "caught": 1,
+     "missed": []
+    }
+   },
+   {
+    "id": "M13",
+    "desc": "trừ kho sai số lượng",
+    "failing": 2,
+    "ms": 5.0,
+    "agent": {
+     "selected": 12,
+     "caught": 2,
+     "missed": []
+    },
+    "module": {
+     "selected": 5,
+     "caught": 1,
+     "missed": [
+      "tests/test_checkout.py::test_checkout_reserves_stock_and_empties_cart"
+     ]
+    }
+   },
+   {
+    "id": "M14",
+    "desc": "lỗi thanh toán thành 500",
+    "failing": 1,
+    "ms": 5.1,
+    "agent": {
+     "selected": 7,
+     "caught": 1,
+     "missed": []
+    },
+    "module": {
+     "selected": 7,
+     "caught": 1,
+     "missed": []
+    }
+   },
+   {
+    "id": "M15",
+    "desc": "tạm tính bỏ số lượng",
+    "failing": 3,
+    "ms": 5.0,
+    "agent": {
+     "selected": 12,
+     "caught": 3,
+     "missed": []
+    },
+    "module": {
+     "selected": 8,
+     "caught": 1,
+     "missed": [
+      "tests/test_api.py::test_api_add_item_and_view_cart",
+      "tests/test_checkout.py::test_checkout_shipping_on_discounted_amount"
+     ]
+    }
+   },
+   {
+    "id": "M16",
+    "desc": "chỉ đổi docstring (không có bug)",
+    "failing": 0,
+    "ms": 5.0,
+    "agent": {
+     "selected": 0,
+     "caught": 0,
+     "missed": []
+    },
+    "module": {
+     "selected": 3,
+     "caught": 0,
+     "missed": []
+    }
+   }
+  ]
+ },
+ "defect": {
+  "chỉ chữ ký": {
+   "bugs": 13,
+   "tickets_per_bug": 1.6923076923076923,
+   "bugs_with_one_ticket": 9,
+   "wrong_merges": 0,
+   "replay_wrong_links": 0,
+   "llm_hints": 0,
+   "llm_hints_right": 0,
+   "replay_groups": 22,
+   "replay_new_tickets": 0,
+   "replay_dedupe_rate": 1.0,
+   "groups_first": 22,
+   "groups_with_app_frame": 7,
+   "root_in_mutated_file": 0.7142857142857143,
+   "first": [
+    {
+     "id": "M01",
+     "groups": 1,
+     "new_tickets": 1,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      null
+     ]
+    },
+    {
+     "id": "M02",
+     "groups": 1,
+     "new_tickets": 1,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 1,
+     "root_in_mutated_file": 1,
+     "by": [
+      null
+     ]
+    },
+    {
+     "id": "M03",
+     "groups": 3,
+     "new_tickets": 3,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 3,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "M05",
+     "groups": 1,
+     "new_tickets": 1,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      null
+     ]
+    },
+    {
+     "id": "M06",
+     "groups": 1,
+     "new_tickets": 1,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      null
+     ]
+    },
+    {
+     "id": "M07",
+     "groups": 1,
+     "new_tickets": 1,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      null
+     ]
+    },
+    {
+     "id": "M08",
+     "groups": 5,
+     "new_tickets": 5,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 9,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 2,
+     "root_in_mutated_file": 2,
+     "by": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "id": "M09",
+     "groups": 1,
+     "new_tickets": 1,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 4,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 1,
+     "root_in_mutated_file": 1,
+     "by": [
+      null
+     ]
+    },
+    {
+     "id": "M11",
+     "groups": 1,
+     "new_tickets": 1,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      null
+     ]
+    },
+    {
+     "id": "M12",
+     "groups": 1,
+     "new_tickets": 1,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 1,
+     "root_in_mutated_file": 1,
+     "by": [
+      null
+     ]
+    },
+    {
+     "id": "M13",
+     "groups": 2,
+     "new_tickets": 2,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 2,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      null,
+      null
+     ]
+    },
+    {
+     "id": "M14",
+     "groups": 1,
+     "new_tickets": 1,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 1,
+     "root_in_mutated_file": 0,
+     "by": [
+      null
+     ]
+    },
+    {
+     "id": "M15",
+     "groups": 3,
+     "new_tickets": 3,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 3,
+     "dups": 0,
+     "wrong_dups": 0,
+     "with_app_frame": 1,
+     "root_in_mutated_file": 0,
+     "by": [
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "replay": [
+    {
+     "id": "M01",
+     "groups": 1,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 1,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      "signature"
+     ]
+    },
+    {
+     "id": "M02",
+     "groups": 1,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 1,
+     "wrong_dups": 0,
+     "with_app_frame": 1,
+     "root_in_mutated_file": 1,
+     "by": [
+      "signature"
+     ]
+    },
+    {
+     "id": "M03",
+     "groups": 3,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 3,
+     "dups": 3,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      "signature",
+      "signature",
+      "signature"
+     ]
+    },
+    {
+     "id": "M05",
+     "groups": 1,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 1,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      "signature"
+     ]
+    },
+    {
+     "id": "M06",
+     "groups": 1,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 1,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      "signature"
+     ]
+    },
+    {
+     "id": "M07",
+     "groups": 1,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 1,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      "signature"
+     ]
+    },
+    {
+     "id": "M08",
+     "groups": 5,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 9,
+     "dups": 5,
+     "wrong_dups": 0,
+     "with_app_frame": 2,
+     "root_in_mutated_file": 2,
+     "by": [
+      "signature",
+      "signature",
+      "signature",
+      "signature",
+      "signature"
+     ]
+    },
+    {
+     "id": "M09",
+     "groups": 1,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 4,
+     "dups": 1,
+     "wrong_dups": 0,
+     "with_app_frame": 1,
+     "root_in_mutated_file": 1,
+     "by": [
+      "signature"
+     ]
+    },
+    {
+     "id": "M11",
+     "groups": 1,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 1,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      "signature"
+     ]
+    },
+    {
+     "id": "M12",
+     "groups": 1,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 1,
+     "wrong_dups": 0,
+     "with_app_frame": 1,
+     "root_in_mutated_file": 1,
+     "by": [
+      "signature"
+     ]
+    },
+    {
+     "id": "M13",
+     "groups": 2,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 2,
+     "dups": 2,
+     "wrong_dups": 0,
+     "with_app_frame": 0,
+     "root_in_mutated_file": 0,
+     "by": [
+      "signature",
+      "signature"
+     ]
+    },
+    {
+     "id": "M14",
+     "groups": 1,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 1,
+     "dups": 1,
+     "wrong_dups": 0,
+     "with_app_frame": 1,
+     "root_in_mutated_file": 0,
+     "by": [
+      "signature"
+     ]
+    },
+    {
+     "id": "M15",
+     "groups": 3,
+     "new_tickets": 0,
+     "hints": 0,
+     "hints_right": 0,
+     "tests_failed": 3,
+     "dups": 3,
+     "wrong_dups": 0,
+     "with_app_frame": 1,
+     "root_in_mutated_file": 0,
+     "by": [
+      "signature",
+      "signature",
+      "signature"
+     ]
+    }
+   ]
+  }
+ },
+ "mutations": [
+  {
+   "id": "M01",
+   "file": "shop/discount.py",
+   "find": "if not code or not code.strip():",
+   "replace": "if not code:",
+   "desc": "mã chỉ có khoảng trắng không bị chặn",
+   "diff": "--- a/demo-shop/shop/discount.py\n+++ b/demo-shop/shop/discount.py\n@@ -14,7 +14,7 @@\n \n \n def validate_code(code, today=None):\n-    if not code or not code.strip():\n+    if not code:\n         raise DiscountError(\"Mã giảm giá trống\")\n     rule = CODES.get(code.strip().upper())\n     if rule is None:\n",
+   "failed": [
+    "tests/test_discount.py::test_empty_code_rejected"
+   ]
+  },
+  {
+   "id": "M02",
+   "file": "shop/discount.py",
+   "find": "if subtotal < rule[\"min_order\"]:",
+   "replace": "if subtotal <= rule[\"min_order\"]:",
+   "desc": "biên giá trị đơn tối thiểu",
+   "diff": "--- a/demo-shop/shop/discount.py\n+++ b/demo-shop/shop/discount.py\n@@ -26,6 +26,6 @@\n \n def apply_discount(subtotal, code, today=None):\n     rule = validate_code(code, today)\n-    if subtotal < rule[\"min_order\"]:\n+    if subtotal <= rule[\"min_order\"]:\n         raise DiscountError(\"Đơn hàng chưa đạt giá trị tối thiểu\")\n     return min(subtotal * rule[\"percent\"] // 100, rule[\"max_off\"])\n",
+   "failed": [
+    "tests/test_discount.py::test_min_order_boundary_exact"
+   ]
+  },
+  {
+   "id": "M03",
+   "file": "shop/discount.py",
+   "find": "return min(subtotal * rule[\"percent\"] // 100, rule[\"max_off\"])",
+   "replace": "return subtotal * rule[\"percent\"] // 100",
+   "desc": "mất trần giảm giá",
+   "diff": "--- a/demo-shop/shop/discount.py\n+++ b/demo-shop/shop/discount.py\n@@ -28,4 +28,4 @@\n     rule = validate_code(code, today)\n     if subtotal < rule[\"min_order\"]:\n         raise DiscountError(\"Đơn hàng chưa đạt giá trị tối thiểu\")\n-    return min(subtotal * rule[\"percent\"] // 100, rule[\"max_off\"])\n+    return subtotal * rule[\"percent\"] // 100\n",
+   "failed": [
+    "tests/test_api.py::test_api_checkout_ok",
+    "tests/test_checkout.py::test_checkout_with_discount_and_free_shipping",
+    "tests/test_discount.py::test_discount_capped_at_max_off"
+   ]
+  },
+  {
+   "id": "M04",
+   "file": "shop/cart.py",
+   "find": "if not 1 <= qty <= MAX_QTY:",
+   "replace": "if not 1 <= qty:",
+   "desc": "bỏ kiểm tra số lượng tối đa",
+   "diff": "--- a/demo-shop/shop/cart.py\n+++ b/demo-shop/shop/cart.py\n@@ -13,7 +13,7 @@\n         self.items = {}\n \n     def add(self, pid, qty=1):\n-        if not 1 <= qty <= MAX_QTY:\n+        if not 1 <= qty:\n             raise CartError(f\"Số lượng phải từ 1 đến {MAX_QTY}\")\n         new_qty = self.items.get(pid, 0) + qty\n         if new_qty > MAX_QTY:\n",
+   "failed": []
+  },
+  {
+   "id": "M05",
+   "file": "shop/cart.py",
+   "find": "new_qty = self.items.get(pid, 0) + qty",
+   "replace": "new_qty = qty",
+   "desc": "không cộng dồn số lượng",
+   "diff": "--- a/demo-shop/shop/cart.py\n+++ b/demo-shop/shop/cart.py\n@@ -15,7 +15,7 @@\n     def add(self, pid, qty=1):\n         if not 1 <= qty <= MAX_QTY:\n             raise CartError(f\"Số lượng phải từ 1 đến {MAX_QTY}\")\n-        new_qty = self.items.get(pid, 0) + qty\n+        new_qty = qty\n         if new_qty > MAX_QTY:\n             raise CartError(f\"Tối đa {MAX_QTY} sản phẩm mỗi dòng\")\n         if not in_stock(pid, new_qty):\n",
+   "failed": [
+    "tests/test_cart.py::test_add_same_item_accumulates"
+   ]
+  },
+  {
+   "id": "M06",
+   "file": "shop/shipping.py",
+   "find": "return 0 if amount >= FREE_FROM else FLAT_FEE",
+   "replace": "return 0 if amount > FREE_FROM else FLAT_FEE",
+   "desc": "biên miễn phí ship",
+   "diff": "--- a/demo-shop/shop/shipping.py\n+++ b/demo-shop/shop/shipping.py\n@@ -4,4 +4,4 @@\n \n \n def shipping_fee(amount):\n-    return 0 if amount >= FREE_FROM else FLAT_FEE\n+    return 0 if amount > FREE_FROM else FLAT_FEE\n",
+   "failed": [
+    "tests/test_shipping.py::test_shipping_free_at_threshold"
+   ]
+  },
+  {
+   "id": "M07",
+   "file": "shop/payment.py",
+   "find": "if amount <= 0 or amount > MAX_AMOUNT:",
+   "replace": "if amount < 0 or amount > MAX_AMOUNT:",
+   "desc": "cho phép thanh toán 0 đồng",
+   "diff": "--- a/demo-shop/shop/payment.py\n+++ b/demo-shop/shop/payment.py\n@@ -20,7 +20,7 @@\n \n \n def charge(amount, card):\n-    if amount <= 0 or amount > MAX_AMOUNT:\n+    if amount < 0 or amount > MAX_AMOUNT:\n         raise PaymentError(\"Số tiền thanh toán không hợp lệ\")\n     if not luhn(card):\n         raise PaymentError(\"Số thẻ không hợp lệ\")\n",
+   "failed": [
+    "tests/test_payment.py::test_charge_invalid_amount"
+   ]
+  },
+  {
+   "id": "M08",
+   "file": "shop/payment.py",
+   "find": "        if i % 2:",
+   "replace": "        if i % 2 == 0:",
+   "desc": "sai thuật toán Luhn",
+   "diff": "--- a/demo-shop/shop/payment.py\n+++ b/demo-shop/shop/payment.py\n@@ -13,7 +13,7 @@\n         return False\n     total = 0\n     for i, d in enumerate(int(c) for c in reversed(raw)):\n-        if i % 2:\n+        if i % 2 == 0:\n             d = d * 2 - 9 if d * 2 > 9 else d * 2\n         total += d\n     return total % 10 == 0\n",
+   "failed": [
+    "tests/test_api.py::test_api_checkout_ok",
+    "tests/test_checkout.py::test_checkout_reserves_stock_and_empties_cart",
+    "tests/test_checkout.py::test_checkout_shipping_on_discounted_amount",
+    "tests/test_checkout.py::test_checkout_small_order_pays_shipping",
+    "tests/test_checkout.py::test_checkout_with_discount_and_free_shipping",
+    "tests/test_payment.py::test_charge_declined_card",
+    "tests/test_payment.py::test_charge_max_amount_allowed",
+    "tests/test_payment.py::test_charge_returns_transaction",
+    "tests/test_payment.py::test_luhn_valid_card"
+   ]
+  },
+  {
+   "id": "M09",
+   "file": "shop/checkout.py",
+   "find": "discount = apply_discount(subtotal, code, today) if code is not None else 0",
+   "replace": "discount = apply_discount(subtotal, code.upper(), today)",
+   "desc": "crash khi không có mã (None)",
+   "diff": "--- a/demo-shop/shop/checkout.py\n+++ b/demo-shop/shop/checkout.py\n@@ -13,7 +13,7 @@\n     if not cart.items:\n         raise CheckoutError(\"Giỏ hàng trống\")\n     subtotal = cart.subtotal()\n-    discount = apply_discount(subtotal, code, today) if code is not None else 0\n+    discount = apply_discount(subtotal, code.upper(), today)\n     shipping = shipping_fee(subtotal - discount)\n     total = subtotal - discount + shipping\n     txn = charge(total, card)\n",
+   "failed": [
+    "tests/test_api.py::test_api_checkout_declined_402",
+    "tests/test_checkout.py::test_checkout_declined_card_keeps_cart",
+    "tests/test_checkout.py::test_checkout_reserves_stock_and_empties_cart",
+    "tests/test_checkout.py::test_checkout_small_order_pays_shipping"
+   ]
+  },
+  {
+   "id": "M10",
+   "file": "shop/checkout.py",
+   "find": "shipping = shipping_fee(subtotal - discount)",
+   "replace": "shipping = shipping_fee(subtotal)",
+   "desc": "tính ship trên tiền trước giảm giá",
+   "diff": "--- a/demo-shop/shop/checkout.py\n+++ b/demo-shop/shop/checkout.py\n@@ -14,7 +14,7 @@\n         raise CheckoutError(\"Giỏ hàng trống\")\n     subtotal = cart.subtotal()\n     discount = apply_discount(subtotal, code, today) if code is not None else 0\n-    shipping = shipping_fee(subtotal - discount)\n+    shipping = shipping_fee(subtotal)\n     total = subtotal - discount + shipping\n     txn = charge(total, card)\n     for pid, qty in cart.items.items():\n",
+   "failed": []
+  },
+  {
+   "id": "M11",
+   "file": "shop/auth.py",
+   "find": "if self.fails[email] >= MAX_FAILS:",
+   "replace": "if self.fails[email] > MAX_FAILS:",
+   "desc": "khoá sau 6 lần thay vì 5",
+   "diff": "--- a/demo-shop/shop/auth.py\n+++ b/demo-shop/shop/auth.py\n@@ -33,7 +33,7 @@\n             raise LockedError(f\"Tài khoản tạm khoá {LOCK_MINUTES} phút\")\n         if USERS.get(email) != hash_password(password):\n             self.fails[email] = self.fails.get(email, 0) + 1\n-            if self.fails[email] >= MAX_FAILS:\n+            if self.fails[email] > MAX_FAILS:\n                 self.locked_until[email] = now + timedelta(minutes=LOCK_MINUTES)\n                 self.fails[email] = 0\n             raise AuthError(\"Email hoặc mật khẩu không chính xác\")\n",
+   "failed": [
+    "tests/test_auth.py::test_five_failures_lock_account"
+   ]
+  },
+  {
+   "id": "M12",
+   "file": "shop/auth.py",
+   "find": "email = email.strip().lower()",
+   "replace": "email = email.strip()",
+   "desc": "email phân biệt hoa thường",
+   "diff": "--- a/demo-shop/shop/auth.py\n+++ b/demo-shop/shop/auth.py\n@@ -27,7 +27,7 @@\n         self.locked_until = {}\n \n     def login(self, email, password, now):\n-        email = email.strip().lower()\n+        email = email.strip()\n         until = self.locked_until.get(email)\n         if until and now < until:\n             raise LockedError(f\"Tài khoản tạm khoá {LOCK_MINUTES} phút\")\n",
+   "failed": [
+    "tests/test_auth.py::test_login_email_case_insensitive"
+   ]
+  },
+  {
+   "id": "M13",
+   "file": "shop/catalog.py",
+   "find": "product[\"stock\"] -= qty",
+   "replace": "product[\"stock\"] -= 1",
+   "desc": "trừ kho sai số lượng",
+   "diff": "--- a/demo-shop/shop/catalog.py\n+++ b/demo-shop/shop/catalog.py\n@@ -33,7 +33,7 @@\n     product = get_product(pid)\n     if product[\"stock\"] < qty:\n         raise NotFound(f\"Sản phẩm {pid} không đủ hàng\")\n-    product[\"stock\"] -= qty\n+    product[\"stock\"] -= 1\n \n \n reset()\n",
+   "failed": [
+    "tests/test_catalog.py::test_reserve_decrements_stock",
+    "tests/test_checkout.py::test_checkout_reserves_stock_and_empties_cart"
+   ]
+  },
+  {
+   "id": "M14",
+   "file": "shop/api.py",
+   "find": "    except PaymentError as e:\n        raise HTTPException(402, str(e))\n",
+   "replace": "",
+   "desc": "lỗi thanh toán thành 500",
+   "diff": "--- a/demo-shop/shop/api.py\n+++ b/demo-shop/shop/api.py\n@@ -63,5 +63,3 @@\n         return checkout(state[\"cart\"], body.card, body.code)\n     except (CheckoutError, DiscountError) as e:\n         raise HTTPException(400, str(e))\n-    except PaymentError as e:\n-        raise HTTPException(402, str(e))\n",
+   "failed": [
+    "tests/test_api.py::test_api_checkout_declined_402"
+   ]
+  },
+  {
+   "id": "M15",
+   "file": "shop/cart.py",
+   "find": "get_product(pid)[\"price\"] * qty",
+   "replace": "get_product(pid)[\"price\"]",
+   "desc": "tạm tính bỏ số lượng",
+   "diff": "--- a/demo-shop/shop/cart.py\n+++ b/demo-shop/shop/cart.py\n@@ -28,4 +28,4 @@\n         del self.items[pid]\n \n     def subtotal(self):\n-        return sum(get_product(pid)[\"price\"] * qty for pid, qty in self.items.items())\n+        return sum(get_product(pid)[\"price\"] for pid, qty in self.items.items())\n",
+   "failed": [
+    "tests/test_api.py::test_api_add_item_and_view_cart",
+    "tests/test_cart.py::test_subtotal",
+    "tests/test_checkout.py::test_checkout_shipping_on_discounted_amount"
+   ]
+  },
+  {
+   "id": "M16",
+   "file": "shop/shipping.py",
+   "find": "\"\"\"Shipping fee: free from FREE_FROM, flat fee otherwise.\"\"\"",
+   "replace": "\"\"\"Shipping fee rules.\"\"\"",
+   "desc": "chỉ đổi docstring (không có bug)",
+   "diff": "--- a/demo-shop/shop/shipping.py\n+++ b/demo-shop/shop/shipping.py\n@@ -1,4 +1,4 @@\n-\"\"\"Shipping fee: free from FREE_FROM, flat fee otherwise.\"\"\"\n+\"\"\"Shipping fee rules.\"\"\"\n FREE_FROM = 500_000\n FLAT_FEE = 30_000\n \n",
+   "failed": []
+  }
+ ]
+}

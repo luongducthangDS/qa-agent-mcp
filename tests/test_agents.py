@@ -197,6 +197,18 @@ def test_logparse_root_frame_and_signature():
     assert f[2].root is None and f[2].exc_type == "AssertionError"
 
 
+def test_signature_of_deliberate_raise_includes_call_path():
+    """M02 vs M15 in the benchmark: same business rule raised, but one bug is in the rule and the other in its caller."""
+    def log(test, caller=""):
+        return (f"=================== FAILURES ===================\n___________ {test} ___________\n"
+                f"demo-shop/tests/test_a.py:5: in {test}\n    run()\n{caller}"
+                "demo-shop/shop/discount.py:30: in apply_discount\n    raise DiscountError(\"chưa đạt\")\n"
+                "E   shop.discount.DiscountError: chưa đạt\n=========== short test summary info ===========\n")
+    via_checkout = "demo-shop/shop/checkout.py:16: in checkout\n    discount = apply_discount(subtotal, code, today)\n"
+    direct, direct2, through = (parse(x)[0].signature for x in (log("test_x"), log("test_y"), log("test_z", via_checkout)))
+    assert direct == direct2 != through
+
+
 def draft(**kw):
     base = dict(duplicate_of=None, duplicate_reason="", summary="[checkout] lỗi", severity="Critical", severity_reason="500",
                 root_cause="code None", steps=["Đặt hàng không có mã"], expected="200", actual="500")

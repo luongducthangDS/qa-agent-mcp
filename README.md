@@ -47,7 +47,7 @@ Chọn theo module rẻ hơn nhưng bỏ sót test tích hợp: ví dụ lỗi L
 **Defect triage**: log pytest thật của 13 bug, Jira giả lập trong bộ nhớ, chạy 2 lượt (lượt 2 phát lại cùng log).
 - Lượt phát lại tạo **0 ticket mới / 21 nhóm**: chữ ký lỗi nhận ra 100 % trùng.
 - 1,54 ticket mỗi bug khi chỉ dùng chữ ký; 1,46 khi để LLM gộp các nhóm trong cùng lần chạy. Một bug làm fail nhiều assertion khác nhau vẫn thường tách thành nhiều ticket.
-- Gộp nhầm: 1 ca, đếm 2 lần vì có cả lượt phát lại. M15 và M02 raise cùng exception, cùng thông điệp, cùng chỗ nên chỉ nhìn log thì không phân biệt được.
+- Gộp nhầm: lượt đo trên có 1 ca (M15 vào M02: cùng exception, cùng thông điệp, cùng dòng `raise`), báo cáo đếm 2 lần vì tính cả lượt phát lại. Từ 02/01/2027, với exception do code chủ động `raise`, chữ ký gồm cả đường gọi: đo lại offline còn 0 ca gộp nhầm, phát lại vẫn nhận ra 22/22, đổi lại 1,69 ticket mỗi bug thay vì 1,54 ([báo cáo](eval/baselines/2027-01-02-offline/REPORT.md)). Phần có LLM chưa đo lại.
 - Ở phiên bản đầu, LLM được tự liên kết với bug Jira cũ. Trong eval, quyết định trùng duy nhất nó đưa ra là sai. Vì vậy giờ liên kết chỉ làm theo chữ ký; ý kiến của LLM được ghi thành "có thể trùng" để người xem quyết.
 
 **Requirement**: 6 story, 11 lỗ hổng cấy, 1 story đối chứng sạch.

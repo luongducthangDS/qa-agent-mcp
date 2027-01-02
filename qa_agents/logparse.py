@@ -18,6 +18,7 @@ class Frame:
     file: str
     line: int
     func: str
+    code: str = ""   # source line pytest prints under the frame
 
 
 @dataclass
@@ -33,10 +34,15 @@ class Failure:
     @property
     def signature(self) -> str:
         """Crash in app code: exception type + root function (same bug from many tests -> one signature).
+        Deliberate `raise` in app code (business rule): the rule may be right and its input wrong, so the app call
+        path is part of the identity; the same rule reached through another caller is not enough to link tickets.
         Assertion with no app frame: the root is unknown, so test + message (actual values) is the identity;
         a different bug failing the same test then gets a different signature instead of a false merge."""
-        if self.root:  # ponytail: one bug raising the same message at the same site as another is still merged
-            key = f"{self.exc_type}|{self.root.file}|{self.root.func}|{re.sub(r'[0-9]+', '#', self.message)[:120]}"
+        if self.root:  # ponytail: two bugs with the same message, site and call path are still merged
+            where = self.root.func
+            if self.root.code.startswith("raise "):
+                where = ">".join(f.func for f in self.frames if not _is_test(f.file) and not _is_lib(f.file))
+            key = f"{self.exc_type}|{self.root.file}|{where}|{re.sub(r'[0-9]+', '#', self.message)[:120]}"
         else:
             test = re.sub(r"\[.*\]$", "", self.test)
             key = f"{self.exc_type}|{test}|{self.message[:200]}"
@@ -87,6 +93,8 @@ def parse(log: str) -> list[Failure]:
         cur.text += line + "\n"
         if m := FRAME.match(line):
             cur.frames.append(Frame(_norm(m.group(1)), int(m.group(2)), m.group(3)))
+        elif cur.frames and not cur.frames[-1].code and line.startswith("    "):
+            cur.frames[-1].code = line.strip()
         elif line.startswith("E ") and not cur.exc_type:
             m = EXC.match(line)
             cur.exc_type, cur.message = (m.group(1).split(".")[-1], m.group(2)) if m else ("AssertionError", line[1:].strip())
